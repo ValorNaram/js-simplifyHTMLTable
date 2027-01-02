@@ -198,6 +198,7 @@ function setRowAsHeader(row) {
 			th.scope = "col";
 
 			th.innerHTML = cell.innerHTML;
+			Array.from(cell.attributes).forEach((attr) => th.setAttribute(attr.name, attr.value));
 			cell.parentNode.replaceChild(th, cell);
 		} else if (cell.tagName.toLowerCase() === "th") {
 			cell.scope = "col";
@@ -225,6 +226,9 @@ function setCellAsHeader(cell) {
 		const th = document.createElement("th");
 		th.scope = "row";
 		th.innerHTML = cell.innerHTML;
+		Array.from(cell.attributes).forEach((attr) =>
+      th.setAttribute(attr.name, attr.value),
+    );
 		cell.parentNode.replaceChild(th, cell);
 	} else if (cell.tagName.toLowerCase() === "th") {
 		cell.scope = "row";
