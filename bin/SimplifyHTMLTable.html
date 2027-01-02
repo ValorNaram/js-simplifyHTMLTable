@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta name="charset" content="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	
+	
+<style>@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: black;
+    --text-color: hsl(0, 0%, 75%);
+    --focus-color: rgb(255, 174, 0);
+
+    --border-color-interactivity: var(--text-color);
+    --border-color: hsl(209, 100%, 50%);
+
+    --bg-color-secondary: hsl(209, 100%, 15%);
+
+    --link-color: hsl(200, 100%, 63%);
+    --link-color-visited: hsl(297, 100%, 63%);
+
+    --bg-color-secondary-gradient: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, var(--bg-color-secondary) 20%, var(--bg-color-secondary) 80%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  html {
+    scrollbar-color: var(--focus-color) var(--bg-color-secondary);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-color: rgb(243, 242, 241);
+    --text-color: black;
+    --focus-color: rgb(255, 85, 0);
+
+    --border-color-interactivity: hsl(0, 1%, 25%);
+    --border-color: hsl(209, 100%, 29%);
+
+    --bg-color-secondary: hsl(199.8, 100%, 67.8%);
+
+    --link-color: hsl(239, 100%, 50%);
+    --link-color-visited: hsl(279, 100%, 50%);
+
+    --bg-color-secondary-gradient: linear-gradient(90deg, rgb(255, 255, 255) 0%, var(--bg-color-secondary) 20%, var(--bg-color-secondary) 80%, rgb(255, 255, 255) 100%)
+  }
+
+  html {
+    scrollbar-color: var(--focus-color) var(--border-color-interactivity);
+  }
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: scroll;
+  box-sizing: border-box;
+
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+html {
+  overflow: scroll;
+  scrollbar-width: auto;
+  padding: 0.5em;
+}
+
+p {
+  line-height: 2.25em;
+}
+
+p:first-child {
+  margin-top: 0;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+li {
+  line-height: 2em;
+}
+
+a {
+  color: var(--link-color);
+}
+
+a:visited {
+  color: var(--link-color-visited);
+}
+
+figure {
+  margin-left: 0;
+}
+
+figcaption {
+  color: var(--border-color);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+*:focus {
+  outline: 0.2em dashed var(--focus-color);
+  outline-offset: 0.25em;
+}
+
+/* Ruleset: Make it appear visually that the label has focus and not the input child inside */
+/* Rule: Show focus on label visually */
+label:focus-within {
+  outline: 0.2em dashed var(--focus-color);
+  outline-offset: 0.25em;
+}
+
+/* Rule: Hide focus on focusable element if it is a child of a label element */
+label:focus-within>*:focus {
+  outline: none;
+  outline-offset: none;
+}
+
+*[hidden] {
+  display: none !important;
+}
+
+*[data-i18n="app_slogan"] {
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  word-spacing: 0.25em;
+  text-align: center;
+  color: var(--border-color);
+}
+
+form {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+form label {
+  display: block;
+  cursor: pointer;
+  padding: 0.2em;
+}
+
+form>div {
+  padding: 1em 0;
+  width: 100%;
+}
+
+input[type=file],
+input[type=button] {
+  border: 0.2em solid var(--border-color-interactivity);
+  padding: 1em;
+  border-radius: 0.5em;
+  cursor: pointer;
+  background: var(--bg-color-secondary-gradient);
+  color: var(--text-color);
+  transition: box-shadow 0.2s ease;
+  font-weight: bold;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+input[type="file"]::file-selector-button {
+  display: none;
+}
+
+input[type=file]:hover,
+input[type=file]:focus,
+input[type=button]:hover,
+input[type=button]:focus {
+  box-shadow: 0em 0.1em 1em 0.05em var(--border-color-interactivity);
+}
+
+input[type=radio] {
+  appearance: none;
+  box-sizing: border-box;
+
+  border: 0.1em solid var(--border-color-interactivity);
+
+  border-radius: 50%;
+  width: 1em;
+  height: 1em;
+
+  transition: 0.2s all linear;
+}
+
+input[type=radio]:checked {
+  border-color: var(--border-color);
+  border-width: 0.35em;
+  border-style: double;
+  box-shadow: 0em 0.05em 0.5em 0.05em var(--border-color);
+}
+
+.options-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  align-content: stretch;
+}
+
+.options-container>* {
+  flex: 1 0 40%;
+}
+
+.help-text {
+  /* display: inline-flex; */
+  flex-direction: column;
+  justify-content: space-between;
+
+  border: 0.2em solid var(--border-color);
+  border-radius: 0.5em;
+  padding: 1em;
+  box-sizing: border-box;
+  margin: 1em 1em;
+
+  color: var(--text-color);
+}
+
+*[contenteditable] {
+  border: 0.2em solid var(--border-color);
+  border-radius: 0.5em;
+  padding: 1em;
+  box-sizing: border-box;
+  margin: 1em 0;
+  width: 100%;
+}
+
+.button-group {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+#setup {
+  display: flex;
+  justify-content: center;
+  container-type: size;
+  container-name: area;
+  box-sizing: border-box;
+
+  width: 100%;
+  min-height: 100%;
+
+}
+
+#setup>* {
+  flex-basis: 40%;
+}
+
+@container area (max-width: 1600px) {
+  #setup>* {
+    flex-basis: 60%;
+  }
+}
+
+@container area (max-width: 1400px) {
+  #setup>* {
+    flex-basis: 70%;
+  }
+}
+
+@container area (max-width: 1200px) {
+  #setup>* {
+    flex-basis: 80%;
+  }
+}
+
+@container area (max-width: 900px) {
+  #setup>* {
+    flex-basis: 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --text-color: CanvasText;
+    --bg-color: Canvas;
+    --bg-color-secondary: Canvas;
+    --focus-color: AccentColor;
+    --border-color: CanvasText;
+    --border-color-interactivity: ButtonBorder;
+  }
+
+  input[type=button]:hover,
+  button:hover,
+  input[type=file]:hover,
+  input[type=file]:focus {
+    border-color: Highlight;
+  }
+}/* Demo styling of html tables, optimized for seeing the structure */
+/* Basic table style to better differentiate rows from each other*/
+table {
+	width: 100%;
+	margin: 1.5em 0;
+	/* border-collapse: collapse; */
+	border: 0.2em double grey;
+}
+
+td, th {
+	padding: 0.5em;
+	text-align: start;
+	border: 0.15em solid green;
+}
+
+th[colspan], td[colspan] {
+	text-align: center;
+}
+
+/* add more beauty for simplified tables */
+table[data-simplifyHTMLTable-link] {
+	margin: 0px;
+	border: none;
+	border-spacing: 0;
+}
+
+table[data-simplifyHTMLTable-link] td, table[data-simplifyHTMLTable-link] th {
+	width: 50%;
+	padding: 1em;
+	box-sizing: border-box;
+	border: none;
+	border-bottom: 1px solid grey;
+}
+
+table[data-simplifyHTMLTable-link] th {
+	border-right: 1px solid grey;
+}
+
+table[data-simplifyHTMLTable-link] caption {
+	font-size: 1.2em;
+	font-weight: bold;
+	padding: 0.5em 0%;
+}
+
+table[data-simplifyHTMLTable-link] {
+	border-top: 0.25em solid darkgreen;
+}</style></head>
+
+<body>
+	<div id="setup">
+		<div style="height: max-content;">
+		<div>
+			<h1 data-i18n="app_title">Simplify a HTML Table</h1>
+			<p data-i18n="app_explanation">Split up a complicated table into smaller ones which are also easier to read especially on smaller screens.</p>
+			<figure>
+				<figcaption data-i18n="complicated_table_criteria_title" id="complicated_table_criterias_title">Criterias defining a table as "complicated"</figcaption>
+				<ul aria-labelledby="complicated_table_criterias_title">
+					<li data-i18n="complicated_table_criteria_1">Table has some cells which spawn more than one column (column spawn).</li>
+					<li data-i18n="complicated_table_criteria_2">Table has some cells which spawn more than one row (row span).</li>
+					<li data-i18n="complicated_table_criteria_3">Table has nested column headers</li>
+					<li data-i18n="complicated_table_criteria_4">Table has nested row headers</li>
+					<li data-i18n="complicated_table_criteria_5">Table has more than five columns counting from the row with the most amount of columns in the table</li>
+				</ul>
+			</figure>
+			<!-- <p data-i18n="app_option_introduction">Choose one of the options below to start simplifying:</p> -->
+		</div>
+		<div>
+
+			<!-- Option 1: Paste a table visually (e.g. from Word/Excel) -->
+			<section>
+				<!-- <h2 data-i18n="inputByFile_title">A) Paste copied table</h2> -->
+				<p data-i18n="inputByFile_explanation">Copy table from other application into the box below. Entering HTML code is also supported. Tables in Text Markup like <i>Markdown</i> or <i>AsciiDoc</i> are not supported. <b>Only supports one table.</b></p>
+				<form>
+					<div id="inputByVisualPaste" contenteditable style="height:500px;overflow: scroll;"></div>
+					<p>If nothing happens after the click of the button, please check if you really have pasted a table.</p>
+					<input type="button" value="Simplify Table" />
+				</form>
+			</section>
+
+			<!-- Option 2: Open HTML file -->
+			<!-- <section>
+				<h2 data-i18n="inputByFile_title">B) Open HTML file</h2>
+				<p data-i18n="inputByFile_explanation">Another option is to open a HTML file from your device.</p>
+				<p data-i18n="what_are_html_files"></p>
+				<form>
+					<label data-i18n="open_html_label"></label>
+					<input type="file" id="inputByFile" accept=".html,text/html" />
+				</form>
+			</section> -->
+		</div>
+		</div>
+	</div>
+	<main style="display: none;">
+		<input type="checkbox" id="simpleTableToggle" />
+		<label for="simpleTableToggle">Toggle display of simple tables instead of the huge complicated table</label>
+		<div id="complicatedTableContainer"></div>
+		<div id="simpleTablesContainer"></div>
+	</main>
+
+<script defer>!function(e,t){"object"==typeof exports&&"object"==typeof module?module.exports=t():"function"==typeof define&&define.amd?define([],t):"object"==typeof exports?exports.SimplifyHTMLTable=t():e.SimplifyHTMLTable=t()}(this,()=>(()=>{"use strict";var e,t={d:(e,l)=>{for(var o in l)t.o(l,o)&&!t.o(e,o)&&Object.defineProperty(e,o,{enumerable:!0,get:l[o]})},o:(e,t)=>Object.prototype.hasOwnProperty.call(e,t),r:e=>{"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})}},l={};t.r(l),t.d(l,{ModelUtils:()=>o,Util:()=>a}),function(e){e[e.LOG_OFF=0]="LOG_OFF",e[e.LOG_ERROR=2]="LOG_ERROR",e[e.LOG_WARN=3]="LOG_WARN",e[e.LOG_INFO=4]="LOG_INFO",e[e.LOG_DEBUG=5]="LOG_DEBUG"}(e||(e={}));class o{static debug(t){this.logLevel>=e.LOG_DEBUG&&console.debug(t)}static convertUtilArrayDynamicAddChildArray(e,t,l){void 0===e[t]?e.push([l]):e[t].push(l)}static normalizeCellsAndAddHeaderInformationToEach(e,t,l){function o(e,t){return Object.assign(Object.assign(Object.assign({},structuredClone(e)),{colSpan:1,rowSpan:1}),t)}for(let a=0;t.length>a;a++){const r=t[a];this.debug(`Starting with first cell of row ${l.currentRowIndex} (${e} row index ${a})`),this.debug(`Cells: [${r.cells.map(e=>"shadow"===e.type?`"Cell [SHADOW CELL]: ${e.text}"`:`"${e.text}"`)}]`);let n=0;for(;;){if(this.debug(`Current cell index ${n}, Amount of cells: ${r.cells.length}`),n>=r.cells.length){this.debug("  cell index out of range, proceeding with next row");break}let d=r.cells[n];if(this.debug(`  index of cell ${n}, cell content:${"shadow"===d.type?" Cell [SHADOW CELL]:":""} ${d.text}`),"shadow"===d.type&&this.debug("    is virtual column added by cells from previous rows spawning into the current row"),("head"===e||d.isHeading)&&(0==d.shadowAttributes.duplicatedColumnHeading&&(this.debug(`    add "${d.text}" at column index position ${n} to header_titles_by_column`),this.convertUtilArrayDynamicAddChildArray(l.headerTitlesByColumn,n,d.text)),0==d.shadowAttributes.duplicatedRowHeading&&(this.debug(`      add "${d.text}" at row index position ${l.currentRowIndex} to header_titles_by_row`),this.convertUtilArrayDynamicAddChildArray(l.headerTitlesByRow,l.currentRowIndex,d.text))),"normal"===d.type){if(d.colSpan>1)for(let e=1;d.colSpan>e;e++)this.debug(`      add virtual cell before column index ${n+e} to the current row`),t[a].cells.splice(n+e,0,o(d,{type:"shadow",shadowAttributes:{duplicatedColumnHeading:!1,duplicatedRowHeading:0!=e}})),this.debug(`      Cells: [${r.cells.map(e=>"shadow"===e.type?`"Cell [SHADOW CELL]: ${e.text}"`:`"${e.text}"`)}]`);if(d.rowSpan>1)for(let l=1;d.rowSpan>l;l++)for(let r=0;d.colSpan>r;r++)t.length>a+l&&(this.debug(`        add it to next ${e} row ${a+l} before column index ${n+r}`),t[a+l].cells.splice(n+r,0,o(d,{colSpan:1,rowSpan:1,type:"shadow",shadowAttributes:{duplicatedColumnHeading:0!=l,duplicatedRowHeading:0!=r}})))}d.isHeading||(void 0!==l.headerTitlesByColumn[n]&&(d.columnHeaders=l.headerTitlesByColumn[n]),void 0!==l.headerTitlesByRow[l.currentRowIndex]&&(d.rowHeaders=l.headerTitlesByRow[l.currentRowIndex])),n++}void 0!==l.headerTitlesByRow[l.currentRowIndex]&&"head"!==e&&(r.rowHeaders=l.headerTitlesByRow[l.currentRowIndex]),l.currentRowIndex+=1}}static generateSimpleTabelModelsOutOfTableModelRows(e){let t=[];for(let l of e){let e={caption:null,thead:[],tbody:[],tfoot:[],tags:[]};l.rowHeaders.length>0&&(e.caption=l.rowHeaders.join(this.tableCellDataRowHeaderSeparator));for(let t of l.cells){if(t.isHeading)continue;let l={rowHeaders:[],cells:[]};l.cells.push({isHeading:!0,type:"normal",text:t.columnHeaders.join(this.tableCellDataColumnHeaderSeparator),rawContent:t.columnHeaders.join(this.tableCellDataColumnHeaderSeparator),colSpan:1,rowSpan:1,columnHeaders:[],rowHeaders:[],shadowAttributes:{duplicatedColumnHeading:!1,duplicatedRowHeading:!1},tags:void 0!==t.tags?t.tags:[]}),l.cells.push({isHeading:!1,type:"normal",text:t.text,rawContent:t.rawContent,colSpan:1,rowSpan:1,columnHeaders:t.columnHeaders,rowHeaders:t.rowHeaders,shadowAttributes:{duplicatedColumnHeading:!1,duplicatedRowHeading:!1},tags:void 0!==t.tags?t.tags:[]}),e.tbody.push(l)}t.push(e)}return t}static generateSimpleTabelModelsOutOfComplicatedTableModel(e){let t=[];return t.push(...this.generateSimpleTabelModelsOutOfTableModelRows(e.tbody)),t.push(...this.generateSimpleTabelModelsOutOfTableModelRows(e.tfoot)),t}static addShadowCellsAndHeaderInformationToEachCell(e){let t={headerTitlesByColumn:[],headerTitlesByRow:[],currentRowIndex:0};this.normalizeCellsAndAddHeaderInformationToEach("head",e.thead,t),this.normalizeCellsAndAddHeaderInformationToEach("body",e.tbody,t),this.normalizeCellsAndAddHeaderInformationToEach("foot",e.tfoot,t)}}o.logLevel=e.LOG_INFO,o.tableCellDataColumnHeaderSeparator=" - ",o.tableCellDataRowHeaderSeparator=" - ";class a{static importHTMLTableCellIntoModel(e){return{colSpan:e.hasAttribute("colspan")?parseInt(e.getAttribute("colspan")):1,rowSpan:e.hasAttribute("rowspan")?parseInt(e.getAttribute("rowspan")):1,columnHeaders:[],rowHeaders:[],isHeading:"TH"===e.tagName,rawContent:e.innerHTML,text:null===e.textContent?"":e.textContent,type:e.hidden?"shadow":"normal",shadowAttributes:{duplicatedColumnHeading:!1,duplicatedRowHeading:!1},tags:e.classList.length>0?e.className.split(" "):[]}}static exportCellModel(e,t=!0){let l;return l=e.isHeading?document.createElement("th"):document.createElement("td"),l.innerHTML=e.rawContent,t&&"normal"===e.type&&(e.rowSpan>1&&(l.rowSpan=e.rowSpan),e.colSpan>1&&(l.colSpan=e.colSpan)),void 0!==e.tags&&e.tags.length>0&&(l.className=e.tags.join(" ")),e.columnHeaders.length>0&&l.setAttribute(this.tableCellDataColumnHeaderAttribute,e.columnHeaders.join(this.tableCellDataColumnHeaderSeparator)),e.rowHeaders.length>0&&l.setAttribute(this.tableCellDataRowHeaderAttribute,e.rowHeaders.join(this.tableCellDataRowHeaderSeparator)),l}static exportRowModelIntoHTMLTableRow(e){let t=document.createElement("tr");e.rowHeaders.length>0&&t.setAttribute(this.tableCellDataRowHeaderAttribute,e.rowHeaders.join(this.tableCellDataRowHeaderSeparator));for(let l of e.cells)t.appendChild(this.exportCellModel(l));return t}static exportTableSectionModel(e,t){let l=document.createElement(`t${t}`);for(let t of e)l.appendChild(this.exportRowModelIntoHTMLTableRow(t));return l}static importTableSectionIntoModel(e){let t=[];for(let l of e.getElementsByTagName("tr")){let e={cells:[],rowHeaders:[]};for(let t of l.querySelectorAll("td,th"))e.cells.push(a.importHTMLTableCellIntoModel(t));t.push(e)}return t}static exportTableModel(e){let t=document.createElement("table");if(void 0!==e.tags&&e.tags.length>0&&(t.className=e.tags.join(" ")),null!==e.caption){let l=document.createElement("caption");l.innerHTML=e.caption,t.appendChild(l)}return e.thead.length>0&&t.appendChild(this.exportTableSectionModel(e.thead,"head")),e.tbody.length>0&&t.appendChild(this.exportTableSectionModel(e.tbody,"body")),e.tfoot.length>0&&t.appendChild(this.exportTableSectionModel(e.tfoot,"foot")),t}static importHTMLTableIntoModel(e){let t=e.getElementsByTagName("caption"),l=e.getElementsByTagName("thead"),o=e.getElementsByTagName("tbody"),r=e.getElementsByTagName("tfoot"),n=null;t.length>0&&(n=null!==t[0].textContent?t[0].textContent:null);let d=[],i=[],s=[];for(let e of l)d.push(...a.importTableSectionIntoModel(e));for(let e of o)i.push(...a.importTableSectionIntoModel(e));for(let e of r)s.push(...a.importTableSectionIntoModel(e));return{caption:n,tags:""!==e.className?e.className.split(" "):[],thead:d,tbody:i,tfoot:s}}static toggleSimpleHTMLTableAndComplicatedHTMLTable(e){let t=document.querySelector(`table[${this.tableReferenceForLinkAttribute}="${e}"]`);if(null===t)return!1;let l=document.querySelectorAll(`table[${this.tableLinkAttribute}="${e}"]`);if(0===l.length)return!1;if(t.hasAttribute("hidden")){t.removeAttribute("hidden");for(let e of l)e.setAttribute("hidden","true")}else{t.setAttribute("hidden","true");for(let e of l)e.hasAttribute("hidden")&&e.removeAttribute("hidden")}return!0}static generateSimpleHTMLTablesOutOfComplicatedHTMLTable(e){let t=a.importHTMLTableIntoModel(e),l=function(){const e="simplifyHTMLTable_Ref";let t=0;for(;null!==document.querySelector(`table[${this.tableReferenceForLinkAttribute}="${e}-${t}"]`);)t++;return`${e}-${t}`}.bind(this)();e.setAttribute(this.tableReferenceForLinkAttribute,l),o.addShadowCellsAndHeaderInformationToEachCell(t);let r=o.generateSimpleTabelModelsOutOfComplicatedTableModel(t),n=[];for(let e of r){let t=this.exportTableModel(e);t.setAttribute(this.tableLinkAttribute,l),n.push(t)}return n}}return a.tableCellDataColumnHeaderSeparator=" - ",a.tableCellDataColumnHeaderAttribute="data-column-header",a.tableCellDataRowHeaderSeparator=" - ",a.tableCellDataRowHeaderAttribute="data-row-header",a.tableLinkAttribute="data-simplifyHTMLTable-link",a.tableReferenceForLinkAttribute="data-simplifyHTMLTable-ref",l})());
+// Utils
+// Human generated
+
+/**
+	* Sanitize HTML content.
+	* @param {string} htmlContent
+	* @returns {HTMLDivElement}
+	*/
+function isolateHTML(htmlContent) {
+	const noContainer = document.createElement("div");
+	let customSanitizer;
+
+	try {
+		customSanitizer = new Sanitizer({
+			attributes: ["lang", "src", "href", "width", "height", "rowspan", "colspan", "scope"],
+			dataAttributes: true,
+		});
+	} catch (error) {
+		throw new BrowserNotSupported(
+			"Browser does not support sanitizing HTML input.",
+			{ cause: { code: "HTMLSanitizingNotSupported" } },
+		);
+	}
+
+	noContainer.setHTML(htmlContent, { sanitizer: customSanitizer });
+	return noContainer;
+}
+
+// Table extraction
+// AI generated
+
+/**
+ * Searches for <table>-elements inside the specified 'elem' HTMLElement
+ *
+ * @param {HTMLDivElement} elem - The container to search inside
+ * @returns {HTMLTableElement[]} A list of found <table>-elements
+ */
+function find_table(elem) {
+	// Step 1: Search for <table>-elements directly
+	const tables = Array.from(elem.getElementsByTagName("table"));
+	if (tables.length > 0) {
+		return tables;
+	}
+
+	// Step 2: No table has been found in step 1. Assume raw HTML code and attempt to parse it
+	const htmlElemTree = isolateHTML(elem.innerText);
+	// Find all tables in parsed HTML
+	return Array.from(htmlElemTree.getElementsByTagName("table"));
+}
+
+/**
+ * Removes all attributes in all elements in a table
+ * except scope, colspan, rowspan und lang.
+ *
+ * @param {HTMLTableElement} tableElem - Die zu bereinigende Tabelle.
+ */
+function clean_table(tableElem) {
+	const allElements = tableElem.getElementsByTagName("*");
+
+	for (let i = 0; i < allElements.length; i++) {
+		const element = allElements[i];
+
+		const allowedAttributes = ["scope", "colspan", "rowspan", "lang"];
+
+		const attributes = Array.from(element.attributes);
+
+		for (const attr of attributes) {
+			if (!allowedAttributes.includes(attr.name)) {
+				element.removeAttribute(attr.name);
+			}
+		}
+	}
+}
+
+// Common Accessibility Fixes
+// Human and AI generated hand in hand together: Both created and edited the code
+
+/**
+ * Check, if the entire content of a element and its children are visually bold
+ *
+ * @param {HTMLElement} element
+ * @returns {boolean} True if to be considered visually bold. False otherwise
+ */
+function isEntirelyBold(element) {
+	const childNodes = element.childNodes;
+	for (let i = 0; i < childNodes.length; i++) {
+		const node = childNodes[i];
+
+		if (node.nodeType === Node.TEXT_NODE) {
+			// Text Node: Check its parent node
+			const parent = node.parentNode;
+			if (parent && parent.nodeType === Node.ELEMENT_NODE) {
+				const fontWeight = parseFloat(window.getComputedStyle(parent).fontWeight);
+				// A font-weight > 400 counts as 'bold' (bold, 700, 900, etc.)
+				if (isNaN(fontWeight) || fontWeight <= 400) {
+					return false;
+				}
+			}
+		} else if (node.nodeType === Node.ELEMENT_NODE) {
+			// Check boldness of children recursively
+			if (!isEntirelyBold(node)) {
+				return false;
+			}
+		}
+	}
+
+	// We treat elements which are empty as bold
+	// TODO: Introduced bug: This would turn a row consisting of empty cells into a row with headers cause all empty cells are treated as bold. But a row without content is semantically not correct, so it is perhaps the fault of the table author and not ours.
+	return true;
+}
+
+/**
+ * Sorts cells/rows in <thead> and <tbody> based on whether they are column level headers or not
+ * Considers rows as column level headings, if all their cells are visually bold and come first or after other rows with column level headings.
+ * Considers cells which are visually bold as row level headings, if these come first or come after other row level headings.
+ *
+ * @param {HTMLTableElement} tableElem - Table to fix
+ */
+function fx_common_accessibility_errors(tableElem) {
+	if (!tableElem || !tableElem.rows) {
+		return;
+	}
+
+	// Create <thead> if it is not existing
+	let theadElem =
+		Array.from(tableElem.getElementsByTagName("thead")).length > 0
+			? tableElem.getElementsByTagName("thead")[0]
+			: null;
+	if (theadElem == null) {
+		theadElem = document.createElement("thead");
+		tableElem.insertBefore(theadElem, tableElem.firstElementChild);
+	}
+
+	// Create <tbody> if it is not existing
+	let tbodyElem =
+		Array.from(tableElem.getElementsByTagName("tbody")).length > 0
+			? tableElem.getElementsByTagName("tbody")[0]
+			: null;
+	if (tbodyElem == null) {
+		tbodyElem = document.createElement("tbody");
+		tableElem.insertBefore(tbodyElem, theadElem);
+	}
+
+	let rows = Array.from(tableElem.rows);
+
+	// --- Check rows ---
+
+	// Determine column heading cells and non-heading cells
+	for (let i = 0; i < rows.length; i++) {
+		let rowIsBold = true;
+		const cells = rows[i].cells;
+
+		for (let j = 0; j < cells.length; j++) {
+			if (!isEntirelyBold(cells[j])) {
+				rowIsBold = false;
+				break;
+			}
+		}
+
+		if (rowIsBold) {
+			theadElem.append(rows[i]);
+			setRowAsHeader(rows[i]);
+		} else {
+			tbodyElem.append(rows[i]);
+			removeScopeAttribute(rows[i])
+		}
+	}
+
+	// --- Check columns ---
+	rows = Array.from(tbodyElem.children)
+
+	for (let r = 0; r < rows.length; r++) {
+		let colIsBold = true;
+
+		for (let c = 0; c < rows[r].cells.length; c++) {
+			if (rows[r].cells[c].hasAttribute("scope") || !isEntirelyBold(rows[r].cells[c])) {
+				colIsBold = false;
+				break;
+			}
+
+			if (colIsBold) {
+				setCellAsHeader(rows[r].cells[c]);
+			}
+		}
+	}
+}
+
+/**
+ * Convert all cells to <th> with scope="col".
+ *
+ * @param {HTMLTableRowElement} row - Row containing the cells to convert
+ */
+function setRowAsHeader(row) {
+	for (let i = 0; i < row.cells.length; i++) {
+		const cell = row.cells[i];
+		if (cell.tagName.toLowerCase() === "td") {
+			const th = document.createElement("th");
+			th.scope = "col";
+
+			th.innerHTML = cell.innerHTML;
+			cell.parentNode.replaceChild(th, cell);
+		} else if (cell.tagName.toLowerCase() === "th") {
+			cell.scope = "col";
+		}
+	}
+}
+
+/**
+ * Remove scope attribute of all cells in that row
+ * @param {HTMLTableRowElement} row 
+ */
+function removeScopeAttribute(row) {
+	for (let i = 0; i < row.cells.length; i++) {
+		row.cells[i].removeAttribute("scope");
+	}
+}
+
+/**
+ * Set a cell as <th> with scope="row".
+ *
+ * @param {HTMLTableCellElement} cell - Cell to convert
+ */
+function setCellAsHeader(cell) {
+	if (cell.tagName.toLowerCase() === "td") {
+		const th = document.createElement("th");
+		th.scope = "row";
+		th.innerHTML = cell.innerHTML;
+		cell.parentNode.replaceChild(th, cell);
+	} else if (cell.tagName.toLowerCase() === "th") {
+		cell.scope = "row";
+	}
+}
+
+// Human generated
+
+const inputElem = document.getElementById("inputByVisualPaste");
+const simpleTableToggle = document.getElementById("simpleTableToggle");
+const complicatedTableContainer = document.getElementById("complicatedTableContainer");
+const simpleTablesContainer = document.getElementById("simpleTablesContainer");
+
+function main__displayTable() {
+	let tables = find_table(inputElem);
+	// TODO: Add support for multiple tables
+	let firstTable = tables[0];
+	clean_table(firstTable);
+	fx_common_accessibility_errors(firstTable);
+
+	document.getElementById("setup").style.display = "none";
+	document.getElementsByTagName("main")[0].style.display = "block";
+	complicatedTableContainer.append(firstTable);
+}
+
+function generateSimpleTables(htmlTableElem) {
+	simpleTablesContainer.innerHTML = "";
+
+	let simpleHTMLTables = SimplifyHTMLTable.Util.generateSimpleHTMLTablesOutOfComplicatedHTMLTable(htmlTableElem);
+
+	for (simpleHTMLTable of simpleHTMLTables) {
+		simpleHTMLTable.setAttribute("hidden", "true");
+	}
+
+	simpleTablesContainer.append(...simpleHTMLTables);
+}
+
+function toggleBetweenSimpleTablesAndTheComplicatedTable() {
+	if (simpleTablesContainer.children.length == 0) {
+		generateSimpleTables(complicatedTableContainer.firstElementChild);
+	}
+	
+	SimplifyHTMLTable.Util.toggleSimpleHTMLTableAndComplicatedHTMLTable(
+		complicatedTableContainer.firstElementChild.getAttribute(SimplifyHTMLTable.Util.tableReferenceForLinkAttribute)
+	);
+}
+simpleTableToggle.addEventListener("change", toggleBetweenSimpleTablesAndTheComplicatedTable);
+
+document.querySelector("form input[type=button]").addEventListener("click", main__displayTable)</script></body>
+
+</html>

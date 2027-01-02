@@ -12,7 +12,7 @@
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "start": "webpack serve --open --config webpack.dev.js",
     "tsc": "tsc",
-    "build": "webpack --config webpack.prod.js && npm run tsc"
+    "build": "webpack --mode production --config webpack.prod.js ; npm run tsc ; echo 'creating app as singleton ...' ; node create-bin.js"
   },
   "dependencies": {
     "jssimplifytable": "github:ValorNaram/js-simplifyTable#v1.0.0"

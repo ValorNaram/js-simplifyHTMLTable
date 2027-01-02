@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta name="charset" content="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="stylesheet" href="app.css" />
+	<link rel="stylesheet" href="table.css" />
+</head>
+
+<body>
+	<div id="setup">
+		<div style="height: max-content;">
+		<div>
+			<h1 data-i18n="app_title">Simplify a HTML Table</h1>
+			<p data-i18n="app_explanation">Split up a complicated table into smaller ones which are also easier to read especially on smaller screens.</p>
+			<figure>
+				<figcaption data-i18n="complicated_table_criteria_title" id="complicated_table_criterias_title">Criterias defining a table as "complicated"</figcaption>
+				<ul aria-labelledby="complicated_table_criterias_title">
+					<li data-i18n="complicated_table_criteria_1">Table has some cells which spawn more than one column (column spawn).</li>
+					<li data-i18n="complicated_table_criteria_2">Table has some cells which spawn more than one row (row span).</li>
+					<li data-i18n="complicated_table_criteria_3">Table has nested column headers</li>
+					<li data-i18n="complicated_table_criteria_4">Table has nested row headers</li>
+					<li data-i18n="complicated_table_criteria_5">Table has more than five columns counting from the row with the most amount of columns in the table</li>
+				</ul>
+			</figure>
+			<!-- <p data-i18n="app_option_introduction">Choose one of the options below to start simplifying:</p> -->
+		</div>
+		<div>
+
+			<!-- Option 1: Paste a table visually (e.g. from Word/Excel) -->
+			<section>
+				<!-- <h2 data-i18n="inputByFile_title">A) Paste copied table</h2> -->
+				<p data-i18n="inputByFile_explanation">Copy table from other application into the box below. Entering HTML code is also supported. Tables in Text Markup like <i>Markdown</i> or <i>AsciiDoc</i> are not supported. <b>Only supports one table.</b></p>
+				<form>
+					<div id="inputByVisualPaste" contenteditable style="height:500px;overflow: scroll;"></div>
+					<p>If nothing happens after the click of the button, please check if you really have pasted a table.</p>
+					<input type="button" value="Simplify Table" />
+				</form>
+			</section>
+
+			<!-- Option 2: Open HTML file -->
+			<!-- <section>
+				<h2 data-i18n="inputByFile_title">B) Open HTML file</h2>
+				<p data-i18n="inputByFile_explanation">Another option is to open a HTML file from your device.</p>
+				<p data-i18n="what_are_html_files"></p>
+				<form>
+					<label data-i18n="open_html_label"></label>
+					<input type="file" id="inputByFile" accept=".html,text/html" />
+				</form>
+			</section> -->
+		</div>
+		</div>
+	</div>
+	<main style="display: none;">
+		<input type="checkbox" id="simpleTableToggle" />
+		<label for="simpleTableToggle">Toggle display of simple tables instead of the huge complicated table</label>
+		<div id="complicatedTableContainer"></div>
+		<div id="simpleTablesContainer"></div>
+	</main>
+	<script defer src="./app.js"></script>
+</body>
+
+</html>

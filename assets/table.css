@@ -1,0 +1,47 @@
+/* Demo styling of html tables, optimized for seeing the structure */
+/* Basic table style to better differentiate rows from each other*/
+table {
+	width: 100%;
+	margin: 1.5em 0;
+	/* border-collapse: collapse; */
+	border: 0.2em double grey;
+}
+
+td, th {
+	padding: 0.5em;
+	text-align: start;
+	border: 0.15em solid green;
+}
+
+th[colspan], td[colspan] {
+	text-align: center;
+}
+
+/* add more beauty for simplified tables */
+table[data-simplifyHTMLTable-link] {
+	margin: 0px;
+	border: none;
+	border-spacing: 0;
+}
+
+table[data-simplifyHTMLTable-link] td, table[data-simplifyHTMLTable-link] th {
+	width: 50%;
+	padding: 1em;
+	box-sizing: border-box;
+	border: none;
+	border-bottom: 1px solid grey;
+}
+
+table[data-simplifyHTMLTable-link] th {
+	border-right: 1px solid grey;
+}
+
+table[data-simplifyHTMLTable-link] caption {
+	font-size: 1.2em;
+	font-weight: bold;
+	padding: 0.5em 0%;
+}
+
+table[data-simplifyHTMLTable-link] {
+	border-top: 0.25em solid darkgreen;
+}
